@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#ffe8f1">
+    <title>Yusi's Little World ♡</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Soft Pastel Pink & Strawberry Milk Theme */
+        :root {
+            --bg-soft: #fff9fc;
+            --bg-pink: #ffe8f1;
+            --strawberry: #f58bb5;
+            --strawberry-deep: #e873a4;
+            --rose-deep: #bd5482;
+            --rose-accent: #c84e83;
+            --ink: #75465b;
+            --white: #fffafd;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(155deg, #fff9fc 0%, #ffe8f1 48%, #ffd8e8 100%);
+            color: var(--ink);
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+            min-height: 100vh;
+        }
+
+        .font-cute {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .font-script {
+            font-family: 'Pacifico', cursive;
+        }
+
+        /* Ambient Floating Hearts, Bows & Sparkles */
+        @keyframes floatUpSlow {
+            0% {
+                transform: translateY(105vh) scale(0.75) rotate(-12deg);
+                opacity: 0;
+            }
+            15% { opacity: 0.72; }
+            85% { opacity: 0.58; }
+            100% {
+                transform: translateY(-12vh) scale(1.12) rotate(22deg);
+                opacity: 0;
+            }
+        }
+        .ambient-item {
+            position: fixed;
+            bottom: -40px;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUpSlow linear infinite;
+        }
+
+        /* Glassmorphic Pastel Card */
+        .kawaii-card {
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 2px solid #ffffff;
+            box-shadow: 0 14px 36px rgba(200, 78, 131, 0.14), 0 4px 0 rgba(245, 139, 181, 0.35);
+        }
+
+        /* Primary & Secondary Cute Buttons */
+        .btn-pink {
+            background: linear-gradient(135deg, #ffa9c9 0%, #e873a4 100%);
+            color: #ffffff;
+            box-shadow: 0 6px 18px rgba(232, 115, 164, 0.32), 0 3px 0 #c84e83;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .btn-pink:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 8px rgba(232, 115, 164, 0.28), 0 1px 0 #c84e83;
+        }
+
+        .btn-light {
+            background: #fffafd;
+            color: #bd5482;
+            border: 2px solid #f5c2d7;
+            box-shadow: 0 3px 0 #f5c2d7;
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+        .btn-light:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #f5c2d7;
+            background: #fff0f6;
+        }
+
+        /* Cute Cat Gentle Bob */
+        @keyframes cuteBob {
+            0%, 100% { transform: translateY(0) rotate(-1deg); }
+            50% { transform: translateY(-7px) rotate(1.5deg); }
+        }
+        .cute-bob {
+            animation: cuteBob 3.2s ease-in-out infinite;
+        }
+
+        /* Shake Animation for Wrong Passcode */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .shake {
+            animation: shake 0.42s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        /* Playful Heart Pulse */
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.14); }
+        }
+        .heart-beat {
+            animation: heartBeat 1.5s ease-in-out infinite;
+        }
+
+        /* Bow-Sealed Envelope */
+        .envelope-wrapper {
+            perspective: 1000px;
+        }
+        .envelope-flap {
+            transform-origin: top center;
+            transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 20;
+        }
+        .envelope-open .envelope-flap {
+            transform: rotateX(175deg);
+            z-index: 5;
+        }
+        .envelope-letter {
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s, opacity 0.5s ease 0.18s;
+            transform: translateY(16px) scale(0.96);
+            opacity: 0;
+            pointer-events: none;
+            max-height: 0;
+            overflow: hidden;
+        }
+        .envelope-open .envelope-letter {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+            pointer-events: auto;
+            max-height: 2200px;
+        }
+        .bow-seal {
+            transition: transform 0.35s ease, opacity 0.35s ease;
+        }
+        .envelope-open .bow-seal {
+            transform: translate(-50%, -10px) scale(0.35);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* 3D Flip Cards */
+        .flip-card {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            inset: 0;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Coupon Ticket Card */
+        .ticket-card {
+            position: relative;
+            background: linear-gradient(135deg, #ffffff 0%, #fff0f6 100%);
+            border: 2px dashed #f58bb5;
+            box-shadow: 0 6px 18px rgba(200, 78, 131, 0.12);
+            transition: all 0.25s ease;
+        }
+        .ticket-card::before, .ticket-card::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 16px;
+            height: 16px;
+            background: #ffe8f1;
+            border-radius: 50%;
+            transform: translateY(-50%);
+            border: 2px solid #f58bb5;
+        }
+        .ticket-card::before { left: -10px; }
+        .ticket-card::after { right: -10px; }
+        .ticket-card.claimed {
+            border-style: solid;
+            border-color: #e873a4;
+            background: #ffe5ef;
+        }
+
+        /* Candle Flame & Smoke */
+        @keyframes flicker {
+            0%, 100% { transform: translateX(-50%) scale(1) rotate(-2deg); opacity: 1; }
+            50% { transform: translateX(-50%) scale(0.92, 1.1) rotate(2deg); opacity: 0.9; }
+        }
+        .candle-flame {
+            position: absolute;
+            top: -17px;
+            left: 50%;
+            width: 11px;
+            height: 18px;
+            background: radial-gradient(circle at 50% 75%, #fff 15%, #ffe680 50%, #ff9eb5 90%, transparent 100%);
+            border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+            box-shadow: 0 0 10px #ffd166, 0 0 18px #f58bb5;
+            animation: flicker 0.78s infinite ease-in-out;
+            transition: opacity 0.28s ease, transform 0.28s ease;
+        }
+        .candle-flame.extinguished {
+            opacity: 0;
+            transform: translateX(-50%) scale(0);
+            animation: none;
+        }
+        @keyframes smokePuff {
+            0% { transform: translateX(-50%) translateY(0) scale(0.5); opacity: 0.85; }
+            100% { transform: translateX(-50%) translateY(-34px) scale(2); opacity: 0; }
+        }
+        .smoke {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .smoke.active {
+            animation: smokePuff 1.15s ease-out forwards;
+        }
+
+        /* Accessible Custom Pink Heart Checkboxes */
+        .promise-item input[type="checkbox"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .promise-box {
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            border-radius: 8px;
+            border: 2px solid #f58bb5;
+            background: #fffafd;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            transition: all 0.2s ease;
+        }
+        .promise-item input[type="checkbox"]:checked + .promise-box {
+            background: linear-gradient(135deg, #ffa9c9, #e873a4);
+            border-color: #c84e83;
+            color: #ffffff;
+            transform: scale(1.08);
+        }
+        .promise-item input[type="checkbox"]:checked ~ .promise-text {
+            text-decoration: line-through;
+            opacity: 0.72;
+        }
+
+        /* Floating Hug Shower */
+        @keyframes hugFloat {
+            0% { transform: translateY(0) scale(0.75) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-82vh) scale(1.45) rotate(26deg); opacity: 0; }
+        }
+        .hug-burst {
+            position: fixed;
+            bottom: 84px;
+            pointer-events: none;
+            z-index: 80;
+            animation: hugFloat 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Toast Notification */
+        @keyframes toastPop {
+            0% { opacity: 0; transform: translate(-50%, 16px) scale(0.92); }
+            15%, 82% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -10px) scale(0.95); }
+        }
+        .toast-show {
+            animation: toastPop 2.6s ease forwards;
+        }
+
+        /* Smooth Screen Transitions */
+        .fade-in-up {
+            animation: fadeInUp 0.65s ease forwards;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 95;
+        }
+
+        .reason-swap {
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        /* Subtle pulsing animation for the floating music pill when playing */
+        @keyframes musicPulse {
+            0%, 100% {
+                box-shadow: 0 6px 18px rgba(232, 115, 164, 0.32), 0 0 0 0 rgba(245, 139, 181, 0.55);
+            }
+            50% {
+                box-shadow: 0 6px 22px rgba(232, 115, 164, 0.45), 0 0 0 8px rgba(245, 139, 181, 0);
+            }
+        }
+        .music-playing {
+            animation: musicPulse 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="selection:bg-pink-300 selection:text-white">
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Floating Music Toggle Pill (Top-Right Corner) -->
+    <button id="music-toggle-btn"
+            aria-label="Toggle romantic background music"
+            class="fixed top-4 right-4 z-50 px-3.5 py-2 rounded-full bg-white/90 backdrop-blur-md border-2 border-[#f58bb5] text-[#bd5482] font-cute text-xs flex items-center gap-1.5 shadow-md active:scale-95 transition">
+        <span id="music-icon">🔇</span>
+        <span id="music-label">Music Off</span>
+    </button>
+
+    <!-- Ambient Background Layer -->
+    <div id="ambient-bg" class="fixed inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+    <!-- Reusable Inline SVG Template for Cute White Cat with Pink Bow -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+        <symbol id="kawaii-cat" viewBox="0 0 160 138">
+            <!-- Sparkles -->
+            <path d="M18 32 L20 38 L26 40 L20 42 L18 48 L16 42 L10 40 L16 38 Z" fill="#f3d28f"/>
+            <path d="M142 26 L144 31 L149 33 L144 35 L142 40 L140 35 L135 33 L140 31 Z" fill="#f58bb5"/>
+            <!-- Ears -->
+            <path d="M40 58 L30 18 Q52 26 64 42" fill="#ffffff" stroke="#75465b" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M120 58 L130 18 Q108 26 96 42" fill="#ffffff" stroke="#75465b" stroke-width="4" stroke-linejoin="round"/>
+            <!-- Head -->
+            <ellipse cx="80" cy="74" rx="48" ry="39" fill="#ffffff" stroke="#75465b" stroke-width="4"/>
+            <!-- Whiskers -->
+            <path d="M18 70 L36 72 M16 80 L35 79 M20 90 L37 85" stroke="#75465b" stroke-width="3" stroke-linecap="round"/>
+            <path d="M142 70 L124 72 M144 80 L125 79 M140 90 L123 85" stroke="#75465b" stroke-width="3" stroke-linecap="round"/>
+            <!-- Eyes, Highlights, Blush & Yellow Nose -->
+            <ellipse cx="59" cy="75" rx="4.5" ry="6.2" fill="#75465b"/>
+            <circle cx="57.5" cy="72.5" r="1.4" fill="#ffffff"/>
+            <ellipse cx="101" cy="75" rx="4.5" ry="6.2" fill="#75465b"/>
+            <circle cx="99.5" cy="72.5" r="1.4" fill="#ffffff"/>
+            <ellipse cx="80" cy="84" rx="5.5" ry="3.8" fill="#f7c85c" stroke="#75465b" stroke-width="1.8"/>
+            <ellipse cx="47" cy="88" rx="7.5" ry="4" fill="#ffc2d4" opacity="0.85"/>
+            <ellipse cx="113" cy="88" rx="7.5" ry="4" fill="#ffc2d4" opacity="0.85"/>
+            <!-- Big Signature Pink Bow -->
+            <g transform="rotate(14, 108, 42)">
+                <path d="M106 42 C88 22, 72 30, 78 48 C85 62, 98 54, 106 42Z" fill="#f58bb5" stroke="#75465b" stroke-width="3.6" stroke-linejoin="round"/>
+                <path d="M110 42 C128 22, 144 30, 138 48 C131 62, 118 54, 110 42Z" fill="#f58bb5" stroke="#75465b" stroke-width="3.6" stroke-linejoin="round"/>
+                <circle cx="108" cy="42" r="9.5" fill="#ffc2d4" stroke="#75465b" stroke-width="3.6"/>
+            </g>
+        </symbol>
+    </svg>
+
+    <main class="relative z-10">
+        <!-- ==========================================================
+             1. SECRET PASSCODE LOCK SCREEN
+             ========================================================== -->
+        <section id="lock" class="min-h-screen flex items-center justify-center p-5">
+            <div id="lock-card" class="kawaii-card w-full max-w-sm rounded-[2rem] p-7 text-center fade-in-up">
+                <div class="flex justify-center mb-1">
+                    <svg class="w-28 h-24 cute-bob drop-shadow-sm"><use href="#kawaii-cat"></use></svg>
+                </div>
+                <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#ce6792]">A tiny secret garden</p>
+                <h1 class="font-script text-3xl text-[#bd5482] mt-1">Yusi's Little World</h1>
+                <p class="text-sm text-[#75465b] font-medium mt-2">Only my princess knows the secret code. 💗</p>
+
+                <div class="mt-5 flex flex-col items-center gap-2">
+                    <input id="code"
+                           type="password"
+                           inputmode="numeric"
+                           maxlength="4"
+                           placeholder="••••"
+                           aria-label="Secret code"
+                           class="w-full max-w-[220px] py-3.5 px-4 text-center text-2xl tracking-[0.45em] font-cute text-[#c84e83] bg-[#fff8fb] border-2 border-[#f3bfd4] rounded-2xl focus:outline-none focus:border-[#e873a4] shadow-inner">
+                    <div id="codeError" class="min-h-[20px] text-xs font-bold text-[#c84e83]"></div>
+                </div>
+
+                <div class="mt-2 flex flex-col gap-2.5 items-center">
+                    <button id="unlock-btn" class="btn-pink w-full max-w-[220px] py-3 rounded-full font-cute text-sm">
+                        Unlock my surprise ♡
+                    </button>
+                    <button id="hint-toggle-btn" class="btn-light px-4 py-1.5 rounded-full text-xs font-bold">
+                        Hint 💡
+                    </button>
+                    <p id="hint-box" class="hidden text-xs font-semibold text-[#bd5482] bg-[#fff0f6] border border-[#f5c2d7] rounded-xl px-3.5 py-2">
+                        Four special numbers from ISOUU ♡
+                    </p>
+                </div>
+
+                <p class="mt-5 text-[11px] text-[#a77b8f] font-semibold tracking-wide">
+                    A little world made with love by ISOUU
+                </p>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             2. "DO YOU LOVE ME?" PLAYFUL SCREEN
+             ========================================================== -->
+        <section id="question" class="hidden min-h-screen flex items-center justify-center p-5 overflow-hidden">
+            <div class="kawaii-card w-full max-w-sm rounded-[2rem] p-7 text-center fade-in-up">
+                <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#ce6792]">Before we begin...</p>
+                <div class="text-5xl my-3 heart-beat inline-block">💗</div>
+                <h2 class="font-script text-3xl text-[#bd5482]">Do you love me?</h2>
+                <p class="text-sm text-[#75465b] font-medium mt-2">Be honest, princess. I have a little surprise for you.</p>
+
+                <div class="mt-6 flex items-center justify-center gap-4 min-h-[70px]">
+                    <button id="yes-btn" class="btn-pink px-7 py-3 rounded-full font-cute text-base z-20">
+                        YES 💗
+                    </button>
+                    <button id="no-btn" class="btn-light px-6 py-2.5 rounded-full font-cute text-sm z-10">
+                        NO 🙈
+                    </button>
+                </div>
+                <p id="noHint" class="mt-4 text-xs font-bold text-[#ce6792]">Psst... choose carefully.</p>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             3. CELEBRATION SCREEN (#yes)
+             ========================================================== -->
+        <section id="yes" class="hidden min-h-screen flex items-center justify-center p-5">
+            <div class="kawaii-card w-full max-w-sm rounded-[2rem] p-8 text-center fade-in-up">
+                <div class="flex justify-center mb-2">
+                    <svg class="w-32 h-28 cute-bob drop-shadow-sm"><use href="#kawaii-cat"></use></svg>
+                </div>
+                <div class="text-4xl heart-beat inline-block mb-1">❤️</div>
+                <h1 class="font-script text-4xl text-[#c84e83]">YAYYYY!</h1>
+                <p class="text-sm text-[#75465b] font-semibold mt-3">Hello Kitty has a heart for you, my princess!</p>
+                <p class="text-sm text-[#8a556a] font-medium mt-1">This whole little world was made just for you.</p>
+                <button id="enter-site-btn" class="btn-pink mt-6 px-7 py-3.5 rounded-full font-cute text-sm">
+                    Open your birthday world ✨
+                </button>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             4. MAIN BIRTHDAY WORLD (#site)
+             ========================================================== -->
+        <div id="site" class="hidden max-w-xl mx-auto px-4 pt-6 pb-28 space-y-8">
+
+            <!-- HERO SECTION -->
+            <section id="hero" class="kawaii-card rounded-[2.25rem] p-7 text-center fade-in-up">
+                <span class="inline-block rounded-full bg-[#ffe8f1] border border-[#f5c2d7] px-4 py-1.5 text-[11px] font-bold tracking-[0.14em] text-[#bd5482]">
+                    26 DECEMBER · YOUR SPECIAL DAY
+                </span>
+
+                <div class="flex justify-center my-3">
+                    <svg class="w-36 h-32 cute-bob drop-shadow-[0_10px_18px_rgba(232,115,164,0.25)]"><use href="#kawaii-cat"></use></svg>
+                </div>
+
+                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#ce6792]">To the girl who makes my world softer</p>
+                <h1 class="font-script text-4xl sm:text-5xl text-[#bd5482] leading-tight mt-1">
+                    Happy Birthday,<br>My Princess!
+                </h1>
+                <p class="text-sm text-[#75465b] font-medium mt-3 leading-relaxed">
+                    Yusi, welcome to your very own little pink world. Every little detail here is a reminder that you are loved.
+                </p>
+
+                <div class="flex flex-wrap justify-center gap-3 mt-6">
+                    <button onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})" class="btn-pink px-6 py-3 rounded-full font-cute text-sm">
+                        Read my letter 💌
+                    </button>
+                    <button onclick="document.getElementById('surprises').scrollIntoView({behavior:'smooth'})" class="btn-light px-6 py-3 rounded-full font-cute text-sm">
+                        Explore your surprises
+                    </button>
+                </div>
+                <p class="mt-5 text-[11px] font-semibold text-[#a77b8f]">Made with love, from ISOUU ♡</p>
+            </section>
+
+            <!-- BOW-SEALED ENVELOPE & BIRTHDAY LETTER -->
+            <section id="letter" class="space-y-3">
+                <div class="text-center">
+                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#ce6792]">A letter from my heart</p>
+                    <h2 class="font-script text-3xl text-[#bd5482]">To My Yusi 💌</h2>
+                    <p id="env-hint" class="text-xs font-semibold text-[#a77b8f] mt-1">Tap the pink bow to open your letter</p>
+                </div>
+
+                <div id="envelope-container" class="envelope-wrapper">
+                    <div id="envelope-trigger" class="relative kawaii-card rounded-[2rem] overflow-hidden cursor-pointer">
+                        <!-- Top Flap -->
+                        <div class="envelope-flap relative w-full h-24 bg-gradient-to-b from-[#ffb6d0] to-[#f58bb5] border-b-2 border-white/70"
+                             style="clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
+
+                        <!-- Pink Bow Seal -->
+                        <div class="bow-seal absolute left-1/2 top-16 -translate-x-1/2 z-30 w-14 h-14 rounded-full bg-white border-4 border-[#e873a4] shadow-md flex items-center justify-center">
+                            <span class="text-2xl">🎀</span>
+                        </div>
+
+                        <div class="px-5 pb-6 pt-7 text-center">
+                            <p id="env-closed-label" class="text-xs font-bold text-[#ce6792] uppercase tracking-widest">
+                                Sealed with love for Yusi ♡
+                            </p>
+
+                            <!-- Exact Birthday Letter -->
+                            <div class="envelope-letter mt-3 text-left bg-[#fff9fc] border-2 border-[#f7cde0] rounded-2xl p-5 shadow-inner space-y-3 text-sm leading-relaxed font-medium text-[#75465b]">
+                                <p class="font-bold text-[#c84e83]">HAPPYYYY BIRTHDAYYYY MY LOVEEEE!! 😭💗🎂</p>
+                                <p>First of all, I wish you the happiest birthday ever, my beautiful girl. May Allah bless your life, protect you, guide you towards everything you've ever dreamed of, and keep that beautiful smile on your face forever. You deserve all the happiness in this world and so much more.</p>
+                                <p>I honestly wish I could be beside you today, celebrating your birthday, seeing your smile and making you feel just how special you are to me. I wish I could give you a big hug and make this day unforgettable for you. But unfortunately, distance and our circumstances don't always make things easy for us.</p>
+                                <p>I know our situation doesn't always allow us to exchange gifts or celebrate freely. We have to be careful and keep our little world private so your family doesn't find out. But even with all these limitations, I still wanted to do something special for you. I hope you like this little gift from me, my love. It might not be the biggest gift, but it carries so much love and thought. I wish I could give you the whole world, because that's how much you mean to me.</p>
+                                <p>And there's something I really want you to know: I don't see you as just someone in my present, I see you in my future too. I want to stay with you for as long as life allows us, to grow together, share our happiest moments, support each other through difficult days and create countless beautiful memories. I don't want my love for you to be temporary. I want to keep loving you, choosing you and reminding you how special you are every single day.</p>
+                                <p>You have become one of my greatest sources of happiness. Your messages, your words, your little habits and even the smallest things about you make my days better. Sometimes I don't even need anything else to be happy; just knowing that you're okay and smiling is enough for me.</p>
+                                <p>I hope one day we won't have to celebrate through screens, and I'll finally be able to stand beside you on your birthday, look into your eyes and tell you all of this in person.</p>
+                                <p>Thank you for being you, for coming into my life and for giving me so many reasons to smile. I pray that this isn't just another birthday we celebrate from a distance, but one of many birthdays we'll get to share together in the future.</p>
+                                <p class="font-bold text-[#c84e83]">I LOVE YOU SO MUCH, MY GIRL. HAPPY BIRTHDAY ONCE AGAINNN!! 😭💗🫂🌹</p>
+                                <p class="pt-2 text-center font-script text-lg text-[#e873a4]">Forever yours, ISOUU ♡</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- OUR LITTLE HISTORY TIMELINE -->
+            <section class="kawaii-card rounded-[2rem] p-6 text-center">
+                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#ce6792]">The beginning of our little story</p>
+                <h2 class="font-script text-3xl text-[#bd5482] mt-1">Our Little History ✨</h2>
+
+                <div class="mt-5 space-y-3 text-left">
+                    <div class="p-4 rounded-r-2xl border-l-4 border-[#f58bb5] bg-[#fff7fb]">
+                        <b class="block font-cute text-[#bd5482] mb-0.5">17 October</b>
+                        <p class="text-sm text-[#75465b] font-medium">The day we first talked on Instagram. A little conversation that became something precious.</p>
+                    </div>
+                    <div class="p-4 rounded-r-2xl border-l-4 border-[#f58bb5] bg-[#fff7fb]">
+                        <b class="block font-cute text-[#bd5482] mb-0.5">19 October</b>
+                        <p class="text-sm text-[#75465b] font-medium">The day we talked at school for the first time. Another little date I want to keep close to my heart.</p>
+                    </div>
+                    <div class="p-4 rounded-r-2xl border-l-4 border-[#e873a4] bg-[#fff0f6]">
+                        <b class="block font-cute text-[#c84e83] mb-0.5">26 December</b>
+                        <p class="text-sm text-[#75465b] font-medium">The day the world got you. And I get to celebrate you.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 100 REASONS WHY I LOVE YOU -->
+            <section id="reasons" class="kawaii-card rounded-[2rem] p-6 text-center">
+                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#ce6792]">A hundred little things</p>
+                <h2 class="font-script text-3xl text-[#bd5482] mt-1">100 Reasons Why I Love You 💗</h2>
+                <p class="text-xs text-[#a77b8f] font-semibold mt-1">Tap the button to discover another reason.</p>
+
+                <div class="mt-5 bg-[#fff5f9] border-2 border-[#f7cde0] rounded-2xl p-5 min-h-[120px] flex flex-col items-center justify-center">
+                    <span id="reasonNum" class="text-[11px] font-bold tracking-[0.2em] text-[#ce6792]">REASON 1 OF 100</span>
+                    <p id="reasonText" class="reason-swap font-cute text-xl text-[#bd5482] mt-2 leading-snug">Your beautiful soul.</p>
+                </div>
+
+                <div class="flex justify-center gap-3 mt-5">
+                    <button id="prev-reason-btn" class="btn-light px-5 py-2.5 rounded-full font-cute text-sm">
+                        ← Previous
+                    </button>
+                    <button id="next-reason-btn" class="btn-pink px-6 py-2.5 rounded-full font-cute text-sm">
+                        Another reason ♡
+                    </button>
+                </div>
+            </section>
+
+            <!-- OPEN WHEN... MINI ENVELOPES -->
+            <section id="envelopes" class="kawaii-card rounded-[2rem] p-6 text-center">
+                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#ce6792]">For every kind of day</p>
+                <h2 class="font-script text-3xl text-[#bd5482] mt-1">Open When... 💌</h2>
+                <p class="text-xs text-[#a77b8f] font-semibold mt-1">Choose an envelope. There's a little message waiting for you.</p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-5">
+                    <button class="env-btn bg-[#fff7fb] border-2 border-[#f5c2d7] rounded-2xl p-4 text-[#bd5482] font-bold text-xs active:scale-95 transition hover:bg-[#ffeef5]" onclick="openLetter(0)">
+                        <span class="block text-2xl mb-1.5">💌</span>When you miss me
+                    </button>
+                    <button class="env-btn bg-[#fff7fb] border-2 border-[#f5c2d7] rounded-2xl p-4 text-[#bd5482] font-bold text-xs active:scale-95 transition hover:bg-[#ffeef5]" onclick="openLetter(1)">
+                        <span class="block text-2xl mb-1.5">🌷</span>When you're sad
+                    </button>
+                    <button class="env-btn bg-[#fff7fb] border-2 border-[#f5c2d7] rounded-2xl p-4 text-[#bd5482] font-bold text-xs active:scale-95 transition hover:bg-[#ffeef5]" onclick="openLetter(2)">
+                        <span class="block text-2xl mb-1.5">☀️</span>When you need a smile
+                    </button>
+                    <button class="env-btn bg-[#fff7fb] border-2 border-[#f5c2d7] rounded-2xl p-4 text-[#bd5482] font-bold text-xs active:scale-95 transition hover:bg-[#ffeef5]" onclick="openLetter(3)">
+                        <span class="block text-2xl mb-1.5">🌙</span>When you can't sleep
+                    </button>
+                    <button class="env-btn bg-[#fff7fb] border-2 border-[#f5c2d7] rounded-2xl p-4 text-[#bd5482] font-bold text-xs active:scale-95 transition hover:bg-[#ffeef5]" onclick="openLetter(4)">
+                        <span class="block text-2xl mb-1.5">💗</span>When you doubt my love
+                    </button>
+                    <button class="env-btn bg-[#fff7fb] border-2 border-[#f5c2d7] rounded-2xl p-4 text-[#bd5482] font-bold text-xs active:scale-95 transition hover:bg-[#ffeef5]" onclick="openLetter(5)">
+                        <span class="block text-2xl mb-1.5">🎀</span>When you need a reminder
+                    </button>
+                </div>
+
+                <div id="envelopeText" class="mt-4 p-4 rounded-2xl bg-[#fff0f6] border border-[#f5c2d7] text-sm text-[#75465b] font-medium leading-relaxed min-h-[76px] flex items-center justify-center">
+                    Pick an envelope, princess. ♡
+                </div>
+            </section>
+
+            <!-- 3D FLIP CARDS: OUR LITTLE DREAMS -->
+            <section id="dreams" class="kawaii-card rounded-[2rem] p-6 text-center">
+                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#ce6792]">Someday, together</p>
+                <h2 class="font-script text-3xl text-[#bd5482] mt-1">Our Little Dreams 🌙</h2>
+                <p class="text-xs text-[#a77b8f] font-semibold mt-1">Tap each card to flip it</p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-5">
+                    <div class="flip-card h-36" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-[#fff7fb] border-2 border-[#f5c2d7] flex flex-col items-center justify-center p-3 text-center">
+                                <span class="text-3xl mb-1">🎂</span>
+                                <strong class="font-cute text-sm text-[#bd5482]">Birthday wishes</strong>
+                                <span class="text-[10px] text-[#ce6792] font-bold uppercase mt-1">Tap to flip</span>
+                            </div>
+                            <div class="flip-card-back bg-gradient-to-br from-[#ffa9c9] to-[#e873a4] border-2 border-white flex items-center justify-center p-3 text-center shadow-md">
+                                <p class="text-xs text-white font-semibold leading-relaxed">Celebrate your birthday side by side, not through a screen.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card h-36" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-[#fff7fb] border-2 border-[#f5c2d7] flex flex-col items-center justify-center p-3 text-center">
+                                <span class="text-3xl mb-1">📸</span>
+                                <strong class="font-cute text-sm text-[#bd5482]">Our first picture</strong>
+                                <span class="text-[10px] text-[#ce6792] font-bold uppercase mt-1">Tap to flip</span>
+                            </div>
+                            <div class="flip-card-back bg-gradient-to-br from-[#ffa9c9] to-[#e873a4] border-2 border-white flex items-center justify-center p-3 text-center shadow-md">
+                                <p class="text-xs text-white font-semibold leading-relaxed">Take a picture together and keep it as a memory.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card h-36" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-[#fff7fb] border-2 border-[#f5c2d7] flex flex-col items-center justify-center p-3 text-center">
+                                <span class="text-3xl mb-1">🎬</span>
+                                <strong class="font-cute text-sm text-[#bd5482]">Movie night</strong>
+                                <span class="text-[10px] text-[#ce6792] font-bold uppercase mt-1">Tap to flip</span>
+                            </div>
+                            <div class="flip-card-back bg-gradient-to-br from-[#ffa9c9] to-[#e873a4] border-2 border-white flex items-center justify-center p-3 text-center shadow-md">
+                                <p class="text-xs text-white font-semibold leading-relaxed">Watch a movie together, laugh, and talk about every scene.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card h-36" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-[#fff7fb] border-2 border-[#f5c2d7] flex flex-col items-center justify-center p-3 text-center">
+                                <span class="text-3xl mb-1">☁️</span>
+                                <strong class="font-cute text-sm text-[#bd5482]">Ordinary days</strong>
+                                <span class="text-[10px] text-[#ce6792] font-bold uppercase mt-1">Tap to flip</span>
+                            </div>
+                            <div class="flip-card-back bg-gradient-to-br from-[#ffa9c9] to-[#e873a4] border-2 border-white flex items-center justify-center p-3 text-center shadow-md">
+                                <p class="text-xs text-white font-semibold leading-relaxed">Make simple everyday moments feel special.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card h-36" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-[#fff7fb] border-2 border-[#f5c2d7] flex flex-col items-center justify-center p-3 text-center">
+                                <span class="text-3xl mb-1">🌷</span>
+                                <strong class="font-cute text-sm text-[#bd5482]">Little adventures</strong>
+                                <span class="text-[10px] text-[#ce6792] font-bold uppercase mt-1">Tap to flip</span>
+                            </div>
+                            <div class="flip-card-back bg-gradient-to-br from-[#ffa9c9] to-[#e873a4] border-2 border-white flex items-center justify-center p-3 text-center shadow-md">
+                                <p class="text-xs text-white font-semibold leading-relaxed">Discover new places and make lovely memories.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card h-36" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-[#fff7fb] border-2 border-[#f5c2d7] flex flex-col items-center justify-center p-3 text-center">
+                                <span class="text-3xl mb-1">💞</span>
+                                <strong class="font-cute text-sm text-[#bd5482]">Growing together</strong>
+                                <span class="text-[10px] text-[#ce6792] font-bold uppercase mt-1">Tap to flip</span>
+                            </div>
+                            <div class="flip-card-back bg-gradient-to-br from-[#ffa9c9] to-[#e873a4] border-2 border-white flex items-center justify-center p-3 text-center shadow-md">
+                                <p class="text-xs text-white font-semibold leading-relaxed">Encourage each other and celebrate every little achievement.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 p-4 rounded-2xl bg-[#fff0f6] border border-[#f5c2d7] text-sm text-[#75465b] font-medium leading-relaxed">
+                    <b class="text-[#c84e83]">Counting the days until we meet.</b><br>
+                    We don't need a date to dream about that day. Until then, every day brings our wish a little closer. ♡
+                </div>
+            </section>
+
+            <!-- CLAIMABLE LOVE COUPONS -->
+            <section id="coupons" class="kawaii-card rounded-[2rem] p-6 text-center">
+                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#ce6792]">Little tickets just for you</p>
+                <h2 class="font-script text-3xl text-[#bd5482] mt-1">Love Coupons 🎟️</h2>
+                <p class="text-xs text-[#a77b8f] font-semibold mt-1">Tap a ticket to stamp &amp; claim it!</p>
+
+                <div class="space-y-3 mt-5">
+                    <button class="ticket-card w-full rounded-2xl p-4 flex items-center justify-between text-left active:scale-[0.98]" onclick="claimCoupon(this)">
+                        <div>
+                            <p class="font-cute text-base text-[#bd5482]">One Big Virtual Hug 🫂</p>
+                            <p class="text-[11px] text-[#a77b8f] font-semibold">Redeemable anytime you miss me</p>
+                        </div>
+                        <span class="coupon-status px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#ffe8f1] text-[#c84e83] border border-[#f58bb5]">
+                            Claim Coupon
+                        </span>
+                    </button>
+
+                    <button class="ticket-card w-full rounded-2xl p-4 flex items-center justify-between text-left active:scale-[0.98]" onclick="claimCoupon(this)">
+                        <div>
+                            <p class="font-cute text-base text-[#bd5482]">One Movie Night Together 🎬</p>
+                            <p class="text-[11px] text-[#a77b8f] font-semibold">You pick the movie &amp; snacks!</p>
+                        </div>
+                        <span class="coupon-status px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#ffe8f1] text-[#c84e83] border border-[#f58bb5]">
+                            Claim Coupon
+                        </span>
+                    </button>
+
+                    <button class="ticket-card w-full rounded-2xl p-4 flex items-center justify-between text-left active:scale-[0.98]" onclick="claimCoupon(this)">
+                        <div>
+                            <p class="font-cute text-base text-[#bd5482]">One Unlimited Compliment Session ✨</p>
+                            <p class="text-[11px] text-[#a77b8f] font-semibold">Endless reminders of how cute you are</p>
+                        </div>
+                        <span class="coupon-status px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#ffe8f1] text-[#c84e83] border border-[#f58bb5]">
+                            Claim Coupon
+                        </span>
+                    </button>
+
+                    <button class="ticket-card w-full rounded-2xl p-4 flex items-center justify-between text-left active:scale-[0.98]" onclick="claimCoupon(this)">
+                        <div>
+                            <p class="font-cute text-base text-[#bd5482]">One Late Night Talk 🌙</p>
+                            <p class="text-[11px] text-[#a77b8f] font-semibold">Talking about everything until you're sleepy</p>
+                        </div>
+                        <span class="coupon-status px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#ffe8f1] text-[#c84e83] border border-[#f58bb5]">
+                            Claim Coupon
+                        </span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- REASONS TO SMILE (COMPLIMENT GENERATOR) -->
+            <section class="kawaii-card rounded-[2rem] p-6 text-center">
+                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#ce6792]">A little happiness button</p>
+                <h2 class="font-script text-3xl text-[#bd5482] mt-1">Reasons to Smile ☀️</h2>
+                <div id="compliment" class="mt-4 p-5 rounded-2xl bg-[#fff0f6] border border-[#f5c2d7] font-cute text-lg text-[#bd5482] min-h-[84px] flex items-center justify-center">
+                    You make the world a little more beautiful just by being in it.
+                </div>
+                <button onclick="newCompliment()" class="btn-pink mt-4 px-6 py-2.5 rounded-full font-cute text-sm">
+                    Make me smile again
+                </button>
+            </section>
+
+            <!-- OUR LOVE QUIZ -->
+            <section class="kawaii-card rounded-[2rem] p-6 text-center">
+                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#ce6792]">A tiny game for us</p>
+                <h2 class="font-script text-3xl text-[#bd5482] mt-1">Our Love Quiz 🎀</h2>
+                <p id="quizProgress" class="text-[11px] font-bold text-[#a77b8f] tracking-widest mt-1">QUESTION 1 OF 4</p>
+                <p id="quizQuestion" class="font-cute text-lg text-[#75465b] mt-3"></p>
+                <div id="quizOptions" class="mt-4 space-y-2.5"></div>
+                <div id="quizFeedback" class="mt-4 p-4 rounded-2xl bg-[#fff0f6] border border-[#f5c2d7] text-sm font-semibold text-[#75465b]">
+                    Let's see what you remember! ♡
+                </div>
+                <button id="nextQuiz" onclick="nextQuiz()" disabled class="btn-light mt-4 px-6 py-2.5 rounded-full font-cute text-sm disabled:opacity-50">
+                    Next question
+                </button>
+            </section>
+
+            <!-- INTERACTIVE STRAWBERRY BIRTHDAY CAKE -->
+            <section id="cake-section" class="kawaii-card rounded-[2rem] p-6 text-center">
+                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#ce6792]">A wish just for you</p>
+                <h2 class="font-script text-3xl text-[#bd5482] mt-1">Make a Birthday Wish 🎂</h2>
+                <p class="text-xs text-[#a77b8f] font-semibold mt-1 mb-5">Tap the strawberry cake to blow out the candles, princess!</p>
+
+                <div id="cake" role="button" tabindex="0" onclick="blowCandles()" class="relative mx-auto w-56 h-44 flex flex-col items-center justify-end cursor-pointer select-none mb-5">
+                    <!-- 3 Flickering Candles -->
+                    <div class="flex items-end justify-center gap-6 mb-[-2px] z-20">
+                        <div class="relative w-3 h-9 bg-gradient-to-b from-white via-[#ffc2d4] to-[#f58bb5] rounded-t-md border border-[#e873a4]/40">
+                            <div class="candle-flame"></div>
+                            <div class="smoke"></div>
+                        </div>
+                        <div class="relative w-3.5 h-11 bg-gradient-to-b from-white via-[#ffd6e4] to-[#e873a4] rounded-t-md border border-[#c84e83]/40">
+                            <div class="candle-flame"></div>
+                            <div class="smoke"></div>
+                        </div>
+                        <div class="relative w-3 h-9 bg-gradient-to-b from-white via-[#ffc2d4] to-[#f58bb5] rounded-t-md border border-[#e873a4]/40">
+                            <div class="candle-flame"></div>
+                            <div class="smoke"></div>
+                        </div>
+                    </div>
+
+                    <!-- Strawberries -->
+                    <div class="flex gap-8 mb-[-6px] z-20 text-lg leading-none">
+                        <span>🍓</span><span>🍓</span>
+                    </div>
+
+                    <!-- Top Tier -->
+                    <div class="relative w-36 h-12 bg-gradient-to-b from-[#fff5f9] to-[#ffc2d4] rounded-t-2xl border-2 border-[#f58bb5] z-10 overflow-hidden">
+                        <div class="absolute top-0 inset-x-0 flex justify-around">
+                            <span class="w-4 h-3.5 bg-white rounded-b-full"></span>
+                            <span class="w-5 h-4 bg-white rounded-b-full"></span>
+                            <span class="w-4 h-3 bg-white rounded-b-full"></span>
+                            <span class="w-4 h-3.5 bg-white rounded-b-full"></span>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Tier -->
+                    <div class="relative w-48 h-16 bg-gradient-to-b from-[#f58bb5] to-[#e873a4] rounded-t-lg rounded-b-2xl border-2 border-[#c84e83] flex items-center justify-center shadow-md">
+                        <span class="font-script text-xl text-white drop-shadow-sm">Yusi ♡</span>
+                    </div>
+
+                    <!-- Plate -->
+                    <div class="w-56 h-3 bg-white border-2 border-[#f5c2d7] rounded-full shadow-sm"></div>
+                </div>
+
+                <div id="cakeMessage" class="p-4 rounded-2xl bg-[#fff0f6] border border-[#f5c2d7] text-sm font-semibold text-[#75465b]">
+                    Make a wish and tap the candles. ✨
+                </div>
+
+                <button id="relight-btn" onclick="relightCandles()" class="hidden btn-light mt-4 px-5 py-2 rounded-full font-cute text-xs">
+                    Relight candles 🕯️
+                </button>
+            </section>
+
+            <!-- A LITTLE PROMISE (ACCESSIBLE CHECKBOXES) -->
+            <section class="kawaii-card rounded-[2rem] p-6 text-center">
+                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#ce6792]">A promise from me</p>
+                <h2 class="font-script text-3xl text-[#bd5482] mt-1">A Little Promise 🤍</h2>
+
+                <div class="mt-5 space-y-2.5 text-left">
+                    <label class="promise-item flex items-center gap-3 bg-[#fff7fb] border border-[#f5d0e0] rounded-2xl p-3.5 cursor-pointer">
+                        <input type="checkbox">
+                        <span class="promise-box">💗</span>
+                        <span class="promise-text text-sm font-medium text-[#75465b]">I promise to keep treating your feelings with care.</span>
+                    </label>
+                    <label class="promise-item flex items-center gap-3 bg-[#fff7fb] border border-[#f5d0e0] rounded-2xl p-3.5 cursor-pointer">
+                        <input type="checkbox">
+                        <span class="promise-box">💗</span>
+                        <span class="promise-text text-sm font-medium text-[#75465b]">I promise to listen and try to understand you.</span>
+                    </label>
+                    <label class="promise-item flex items-center gap-3 bg-[#fff7fb] border border-[#f5d0e0] rounded-2xl p-3.5 cursor-pointer">
+                        <input type="checkbox">
+                        <span class="promise-box">💗</span>
+                        <span class="promise-text text-sm font-medium text-[#75465b]">I promise to cheer for your dreams and your happiness.</span>
+                    </label>
+                    <label class="promise-item flex items-center gap-3 bg-[#fff7fb] border border-[#f5d0e0] rounded-2xl p-3.5 cursor-pointer">
+                        <input type="checkbox">
+                        <span class="promise-box">💗</span>
+                        <span class="promise-text text-sm font-medium text-[#75465b]">I promise to keep choosing kindness, honesty and respect.</span>
+                    </label>
+                    <label class="promise-item flex items-center gap-3 bg-[#fff7fb] border border-[#f5d0e0] rounded-2xl p-3.5 cursor-pointer">
+                        <input type="checkbox">
+                        <span class="promise-box">💗</span>
+                        <span class="promise-text text-sm font-medium text-[#75465b]">I promise to appreciate the little moments we share.</span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- A LETTER FROM FUTURE ISOUU -->
+            <section class="kawaii-card rounded-[2rem] p-6 text-center">
+                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#ce6792]">A note from tomorrow</p>
+                <h2 class="font-script text-3xl text-[#bd5482] mt-1">A Letter From Future ISOUU 💗</h2>
+                <div class="mt-4 p-5 rounded-2xl bg-[#fff0f6] border border-[#f5c2d7] text-sm text-[#75465b] font-medium leading-relaxed text-left">
+                    Hey Yusi, it's me from the future. I hope you're still smiling that beautiful smile. I hope life has been kind to you and that you've achieved many of the things you once dreamed about. No matter how much time passes, I hope you always remember that you deserve patience, respect, peace and a love that makes you feel appreciated. Keep shining, my princess. — <strong class="text-[#c84e83]">ISOUU</strong>
+                </div>
+            </section>
+
+            <!-- OUR SONG -->
+            <section class="kawaii-card rounded-[2rem] p-6 text-center">
+                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#ce6792]">A song for this little world</p>
+                <h2 class="font-script text-3xl text-[#bd5482] mt-1">Our Song 🎵</h2>
+                <p class="text-sm font-bold text-[#75465b] mt-3">Ja Tebia Liubliu (Remastered)</p>
+                <p class="text-xs font-semibold text-[#a77b8f]">Adriano Celentano</p>
+                <p class="text-[11px] text-[#a77b8f] mt-2">Tap below to find and play the song. Music playback depends on the music service and your device.</p>
+                <button onclick="window.open('https://www.youtube.com/results?search_query=Adriano+Celentano+Ja+Tebia+Liubliu+Remastered','_blank')" class="btn-pink mt-4 px-6 py-2.5 rounded-full font-cute text-sm">
+                    Play our song ♡
+                </button>
+            </section>
+
+            <!-- FINAL TRIBUTE & FOOTER -->
+            <section id="surprises" class="kawaii-card rounded-[2rem] p-7 text-center">
+                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#ce6792]">One last thing...</p>
+                <div class="flex justify-center my-2">
+                    <svg class="w-28 h-24 cute-bob drop-shadow-sm"><use href="#kawaii-cat"></use></svg>
+                </div>
+                <div class="text-4xl heart-beat inline-block">💝</div>
+                <h2 class="font-script text-3xl text-[#bd5482] mt-2">For My Princess, Yusi</h2>
+                <p class="text-sm text-[#75465b] font-medium leading-relaxed mt-3">
+                    If I could make one birthday wish for myself, it would be to celebrate every birthday of yours by your side. I want to be part of all your tomorrows.
+                </p>
+                <p class="text-sm text-[#75465b] font-medium leading-relaxed mt-2">
+                    One day, I won't need a website to tell you how much I love you. I'll be right there beside you. Until then, this little world is yours.
+                </p>
+                <h3 class="font-script text-2xl text-[#c84e83] mt-4">Forever yours, ISOUU. 💗</h3>
+                <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="btn-light mt-5 px-6 py-2.5 rounded-full font-cute text-xs">
+                    Back to the beginning ↑
+                </button>
+            </section>
+
+            <footer class="text-center text-xs text-[#a77b8f] font-semibold pb-4">
+                Made with a little pink magic and a lot of love · Yusi's Little World ♡
+            </footer>
+        </div>
+    </main>
+
+    <!-- FLOATING "SEND A HUG" BUTTON -->
+    <button id="hug-btn"
+            class="hidden fixed bottom-5 right-5 z-50 btn-pink px-4 py-3 rounded-full font-cute text-xs sm:text-sm border-2 border-white flex items-center gap-1.5">
+        <span>Send a Hug</span>
+        <span>🫂</span>
+    </button>
+
+    <!-- Toast Notification -->
+    <div id="toast-msg" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-white border-2 border-[#f58bb5] text-[#bd5482] px-5 py-2.5 rounded-full text-xs font-bold shadow-lg whitespace-nowrap">
+        ISOUU sent you the biggest hug, Princess! 💗🫂
+    </div>
+
+    <!-- ==========================================================
+         JAVASCRIPT LOGIC
+         ========================================================== -->
+    <script>
+        // ---------------------------------------------------------
+        // EDIT SECRET PASSCODE HERE
+        // ---------------------------------------------------------
+        const PASSCODE = '6666';
+
+        // 1. Ambient Floating Hearts, Bows & Sparkles
+        const ambientBg = document.getElementById('ambient-bg');
+        const ambientSymbols = ['💗', '🎀', '♡', '✦', '🌸', '💕'];
+
+        function spawnAmbient() {
+            const el = document.createElement('span');
+            el.className = 'ambient-item';
+            el.textContent = ambientSymbols[Math.floor(Math.random() * ambientSymbols.length)];
+            el.style.left = (Math.random() * 100) + 'vw';
+            el.style.fontSize = (12 + Math.random() * 14) + 'px';
+            el.style.animationDuration = (8 + Math.random() * 9) + 's';
+            ambientBg.appendChild(el);
+            setTimeout(() => el.remove(), 17500);
+        }
+        setInterval(spawnAmbient, 700);
+        for (let i = 0; i < 12; i++) setTimeout(spawnAmbient, i * 200);
+
+        // 2. Pastel Confetti Canvas
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const palette = ['#f58bb5', '#e873a4', '#ffc2d4', '#fff5f9', '#f3d28f', '#bd5482'];
+
+        function launchConfetti(count = 110, yRatio = 0.45) {
+            const ox = canvas.width / 2;
+            const oy = canvas.height * yRatio;
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 8 + 3;
+                particles.push({
+                    x: ox, y: oy,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - Math.random() * 4,
+                    size: Math.random() * 6 + 3.5,
+                    color: palette[Math.floor(Math.random() * palette.length)],
+                    rot: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 10,
+                    opacity: 1
+                });
+            }
+            if (!animId) animateConfetti();
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, idx) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.16;
+                p.rot += p.rotSpeed;
+                p.opacity -= 0.009;
+                if (p.opacity <= 0 || p.y > canvas.height + 20) {
+                    particles.splice(idx, 1);
+                    return;
+                }
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rot * Math.PI) / 180);
+                ctx.globalAlpha = Math.max(p.opacity, 0);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+                ctx.restore();
+            });
+            if (particles.length > 0) {
+                animId = requestAnimationFrame(animateConfetti);
+            } else {
+                animId = null;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        // Reusable Toast Helper
+        const toastMsg = document.getElementById('toast-msg');
+        let toastTimer = null;
+        function showToast(text) {
+            toastMsg.textContent = text;
+            toastMsg.classList.remove('hidden', 'toast-show');
+            void toastMsg.offsetWidth;
+            toastMsg.classList.add('toast-show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toastMsg.classList.add('hidden'), 2600);
+        }
+
+        // 3. Passcode Lock Screen
+        const lockCard = document.getElementById('lock-card');
+        const codeInput = document.getElementById('code');
+        const codeError = document.getElementById('codeError');
+
+        function showScreen(id) {
+            ['lock', 'question', 'yes', 'site'].forEach(s => {
+                document.getElementById(s).classList.add('hidden');
+            });
+            document.getElementById(id).classList.remove('hidden');
+            if (id === 'site') {
+                document.getElementById('hug-btn').classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function unlock() {
+            const val = codeInput.value.trim();
+            if (val === PASSCODE) {
+                codeError.textContent = '';
+                startRomanticMusic(); // Automatically start dreamy music box on unlock
+                launchConfetti(120, 0.5);
+                setTimeout(() => showScreen('question'), 320);
+            } else {
+                codeError.textContent = 'Not quite, princess. Try again 💗';
+                lockCard.classList.add('shake');
+                setTimeout(() => lockCard.classList.remove('shake'), 450);
+                codeInput.value = '';
+                codeInput.focus();
+            }
+        }
+
+        document.getElementById('unlock-btn').addEventListener('click', unlock);
+        codeInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') unlock();
+        });
+        document.getElementById('hint-toggle-btn').addEventListener('click', () => {
+            document.getElementById('hint-box').classList.toggle('hidden');
+        });
+
+        // 4. Playful "Do you love me?" Screen (Viewport-Safe Dodging No Button)
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const noHint = document.getElementById('noHint');
+        const noMessages = [
+            'Hehe, the YES button is waiting for you! 💗',
+            'Wrong button 🙈',
+            'Nice try, princess!',
+            'Are you sure about that? 🥺',
+            'Can\'t catch me! 🎀'
+        ];
+        let noCount = 0;
+
+        function dodgeNo(e) {
+            e.preventDefault();
+            noCount++;
+            noHint.textContent = noMessages[(noCount - 1) % noMessages.length];
+
+            // Grow YES button playfully
+            const yesScale = Math.min(1 + noCount * 0.13, 1.75);
+            yesBtn.style.transform = `scale(${yesScale})`;
+
+            // Shrink and safely move NO button inside viewport bounds
+            const noScale = Math.max(1 - noCount * 0.08, 0.6);
+            const rect = noBtn.getBoundingClientRect();
+            const pad = 18;
+            const maxX = Math.max(pad, window.innerWidth - rect.width - pad);
+            const maxY = Math.max(pad, window.innerHeight - rect.height - pad);
+            const targetX = Math.min(Math.max(pad, Math.random() * maxX), maxX);
+            const targetY = Math.min(Math.max(pad, Math.random() * maxY), maxY);
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = targetX + 'px';
+            noBtn.style.top = targetY + 'px';
+            noBtn.style.transform = `scale(${noScale})`;
+        }
+
+        noBtn.addEventListener('mouseenter', dodgeNo);
+        noBtn.addEventListener('touchstart', dodgeNo, { passive: false });
+        noBtn.addEventListener('click', dodgeNo);
+
+        yesBtn.addEventListener('click', () => {
+            startRomanticMusic(); // Ensure music starts if unlocked earlier or toggled off
+            launchConfetti(140, 0.45);
+            for (let i = 0; i < 8; i++) spawnHugHeart();
+            noBtn.style.position = '';
+            noBtn.style.transform = '';
+            showScreen('yes');
+        });
+
+        document.getElementById('enter-site-btn').addEventListener('click', () => {
+            launchConfetti(100, 0.35);
+            showScreen('site');
+        });
+
+        // 5. Bow-Sealed Envelope
+        const envContainer = document.getElementById('envelope-container');
+        const envTrigger = document.getElementById('envelope-trigger');
+        const envHint = document.getElementById('env-hint');
+        const envClosedLabel = document.getElementById('env-closed-label');
+
+        envTrigger.addEventListener('click', () => {
+            if (!envContainer.classList.contains('envelope-open')) {
+                envContainer.classList.add('envelope-open');
+                envHint.textContent = 'Opened with love 💗';
+                envClosedLabel.classList.add('hidden');
+                launchConfetti(60, 0.35);
+            }
+        });
+
+        // 6. 100 Exact Reasons Why I Love You
+        const reasons = [
+            "Your beautiful soul.","The way you make me smile.","Your kindness.","Your little habits.","The way you care.","Your lovely messages.","Your sense of humour.","Your honesty.","The way you make ordinary days special.","Your warm heart.",
+            "Your cute reactions.","The way you listen.","Your courage.","Your dreams.","Your thoughtful words.","Your laugh.","Your unique way of seeing things.","The comfort in talking to you.","Your patience.","Your beautiful personality.",
+            "The little details you notice.","Your determination.","Your gentleness.","Your creativity.","Your good heart.","The way you encourage me.","Your sweet surprises.","Your voice.","Your excitement when you're happy.","Your ability to make me smile from far away.",
+            "The memories we're making.","The trust we build.","Your sincerity.","Your individuality.","Your curiosity.","Your strength on difficult days.","Your soft side.","Your big dreams.","Your lovely energy.","The way you brighten my day.",
+            "Your respect for others.","Your compassion.","Your little stories.","Your messages that I reread.","The way you make me feel appreciated.","Your playful side.","Your thoughtful gestures.","Your beautiful mind.","The way you keep learning.","Your hope.",
+            "The way you celebrate little things.","Your smile in my imagination.","The way you make distance feel smaller.","Your special place in my life.","Your ability to be yourself.","Your sweet goodnights.","Your happy good mornings.","Your sense of wonder.","Your resilience.","Your honesty with me.",
+            "The little things that make you Yusi.","Your lovely taste in things.","Your excitement about what you love.","Your caring nature.","Your gentle words.","The way you make me look forward to tomorrow.","Your personal dreams.","Your determination to grow.","Your thoughtful questions.","Your unique humour.",
+            "The way you share your day.","Your kindness even in small moments.","Your beautiful spirit.","The happiness in your messages.","Your openness.","The way you make memories meaningful.","Your courage to be yourself.","Your little victories.","Your warm wishes.","The way you inspire me to be kinder.",
+            "Your special way of expressing love.","Your thoughtful advice.","The joy you bring into my life.","The way you make me feel understood.","Your lovely imperfections.","Your ability to make moments memorable.","Your hopes for the future.","Your sweetness.","The way you care about the people you love.","Your presence in my days.",
+            "Because you're you.","Because no one else is exactly like you.","Because I get to know you more every day.","Because your happiness matters to me.","Because I am grateful our paths crossed.","Because you're worth celebrating.","Because you deserve kindness.","Because you make my world brighter.","Because I love the story we're writing.","Because you're my Yusi."
+        ];
+        let ri = 0;
+        const reasonNum = document.getElementById('reasonNum');
+        const reasonText = document.getElementById('reasonText');
+
+        function renderReason() {
+            reasonText.style.opacity = '0';
+            reasonText.style.transform = 'translateY(6px)';
+            setTimeout(() => {
+                reasonNum.textContent = `REASON ${ri + 1} OF 100`;
+                reasonText.textContent = reasons[ri];
+                reasonText.style.opacity = '1';
+                reasonText.style.transform = 'translateY(0)';
+            }, 160);
+        }
+
+        document.getElementById('next-reason-btn').addEventListener('click', () => {
+            ri = (ri + 1) % reasons.length;
+            renderReason();
+        });
+        document.getElementById('prev-reason-btn').addEventListener('click', () => {
+            ri = (ri - 1 + reasons.length) % reasons.length;
+            renderReason();
+        });
+
+        // 7. 6 Exact "Open When..." Messages
+        const letters = [
+            "If you miss me, look at the sky for a moment. We're under the same sky, and somewhere in this big world, I'm thinking of you too. I hope the distance feels a little smaller until we can meet. 💗",
+            "If today feels heavy, please be gentle with yourself. You don't have to be perfect or have everything figured out. Take a breath, give yourself time, and remember that you deserve peace and kindness. I'm cheering for you. 🌷",
+            "Here is your reminder: your smile is lovely, your presence matters, and you make someone's day brighter just by being yourself. That's someone writing this little message for you. ☀️",
+            "I hope your thoughts become quiet and your heart feels peaceful tonight. Rest well, princess. Tomorrow is a new page, and I hope it brings you something beautiful. 🌙",
+            "My love isn't measured by how many messages we send or how close we are physically. I care about you, respect you, and appreciate the person you are. Never doubt that you matter. 💗",
+            "You are worthy of happiness, respect, patience and beautiful things. Keep being your wonderful self, Yusi. This little world will always remind you that you are appreciated. 🎀"
+        ];
+        function openLetter(i) {
+            document.getElementById('envelopeText').textContent = letters[i];
+        }
+
+        // 8. Claimable Love Coupons
+        function claimCoupon(card) {
+            if (card.classList.contains('claimed')) return;
+            card.classList.add('claimed');
+            const badge = card.querySelector('.coupon-status');
+            badge.textContent = 'Claimed! 💗';
+            badge.className = 'coupon-status px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#e873a4] text-white';
+            launchConfetti(55, 0.6);
+            showToast('Coupon claimed! ISOUU owes you this one 💗');
+        }
+
+        // 9. Reasons to Smile (7 Exact Compliments)
+        const compliments = [
+            "You make the world a little more beautiful just by being in it.",
+            "Your smile deserves its own little sunshine.",
+            "You are someone worth celebrating every day.",
+            "Your kindness is one of your prettiest qualities.",
+            "You make ordinary moments feel special.",
+            "Never forget how much good you bring into the world.",
+            "You are wonderfully, uniquely you."
+        ];
+        function newCompliment() {
+            document.getElementById('compliment').textContent = compliments[Math.floor(Math.random() * compliments.length)];
+        }
+
+        // 10. Our Love Quiz (4 Exact Questions)
+        const quiz = [
+            {q:"Where did our first conversation happen?", a:["Instagram","At the cinema","In a game"], c:0, why:"17 October — our first conversation on Instagram. 💗"},
+            {q:"Where did we talk on 19 October?", a:["At the beach","At school","At a café"], c:1, why:"19 October — the day we talked at school. ✨"},
+            {q:"What nickname does ISOUU use for Yusi?", a:["My Princess","Captain","Sunshine"], c:0, why:"My Princess, of course. 🎀"},
+            {q:"Who made this little website?", a:["A fairy","ISOUU","Hello Kitty"], c:1, why:"Made by ISOUU, especially for you. 💌"}
+        ];
+        let qi = 0;
+        let answered = false;
+
+        function renderQuiz() {
+            const q = quiz[qi];
+            document.getElementById('quizProgress').textContent = `QUESTION ${qi + 1} OF ${quiz.length}`;
+            document.getElementById('quizQuestion').textContent = q.q;
+            const box = document.getElementById('quizOptions');
+            box.innerHTML = '';
+            q.a.forEach((opt, i) => {
+                const b = document.createElement('button');
+                b.className = 'w-full max-w-sm mx-auto block py-3 px-4 rounded-2xl border-2 border-[#f5c2d7] bg-[#fff8fb] text-sm font-semibold text-[#75465b] hover:bg-[#ffe8f1] transition active:scale-[0.98]';
+                b.textContent = opt;
+                b.onclick = () => {
+                    if (answered) return;
+                    answered = true;
+                    document.getElementById('quizFeedback').textContent = (i === q.c ? 'Correct! 💗 ' : 'A little hint: ') + q.why;
+                    if (i === q.c) launchConfetti(45, 0.55);
+                    document.getElementById('nextQuiz').disabled = false;
+                };
+                box.appendChild(b);
+            });
+            document.getElementById('quizFeedback').textContent = 'Choose your answer, princess.';
+            document.getElementById('nextQuiz').disabled = true;
+            answered = false;
+        }
+        function nextQuiz() {
+            qi = (qi + 1) % quiz.length;
+            renderQuiz();
+        }
+        renderQuiz();
+
+        // 11. Interactive Strawberry Birthday Cake with Relight Button
+        let blown = false;
+        const cakeMessage = document.getElementById('cakeMessage');
+        const relightBtn = document.getElementById('relight-btn');
+
+        function blowCandles() {
+            if (blown) return;
+            blown = true;
+            document.querySelectorAll('.candle-flame').forEach(f => f.classList.add('extinguished'));
+            document.querySelectorAll('.smoke').forEach(s => {
+                s.classList.remove('active');
+                void s.offsetWidth;
+                s.classList.add('active');
+            });
+            cakeMessage.textContent = 'Wish made! May your year be filled with happiness, peace and beautiful surprises. Happy birthday, Yusi! 💗';
+            relightBtn.classList.remove('hidden');
+            launchConfetti(110, 0.5);
+        }
+
+        function relightCandles() {
+            blown = false;
+            document.querySelectorAll('.candle-flame').forEach(f => f.classList.remove('extinguished'));
+            document.querySelectorAll('.smoke').forEach(s => s.classList.remove('active'));
+            cakeMessage.textContent = 'Candles relit! Make another wish and tap again. ✨';
+            relightBtn.classList.add('hidden');
+        }
+
+        // 12. Floating "Send a Hug" Button
+        const hugIcons = ['💗', '🫂', '🎀', '💕', '🌸'];
+        function spawnHugHeart() {
+            const el = document.createElement('span');
+            el.className = 'hug-burst';
+            el.textContent = hugIcons[Math.floor(Math.random() * hugIcons.length)];
+            el.style.left = (15 + Math.random() * 70) + 'vw';
+            el.style.fontSize = (20 + Math.random() * 14) + 'px';
+            el.style.animationDuration = (1.6 + Math.random() * 0.7) + 's';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 2400);
+        }
+
+        document.getElementById('hug-btn').addEventListener('click', () => {
+            for (let i = 0; i < 9; i++) spawnHugHeart();
+            showToast('ISOUU sent you the biggest hug, Princess! 💗🫂');
+        });
+
+        // 13. Built-in Romantic Music Box / Soft Piano Arpeggio (Web Audio API)
+        let audioCtx = null;
+        let masterGain = null;
+        let musicTimer = null;
+        let isMusicPlaying = false;
+        let melodyStep = 0;
+
+        // Soft dreamy chord progression (F major -> C major -> D minor -> Bb major) in Hz
+        const melodyNotes = [
+            // Fmaj7 dreamy arpeggio
+            349.23, 440.00, 523.25, 659.25, 523.25, 440.00,
+            // Cmaj7
+            261.63, 392.00, 493.88, 523.25, 493.88, 392.00,
+            // Dm7
+            293.66, 349.23, 440.00, 523.25, 440.00, 349.23,
+            // Bbmaj7
+            233.08, 293.66, 349.23, 440.00, 349.23, 293.66
+        ];
+
+        const musicToggleBtn = document.getElementById('music-toggle-btn');
+        const musicIcon = document.getElementById('music-icon');
+        const musicLabel = document.getElementById('music-label');
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+                masterGain = audioCtx.createGain();
+                masterGain.gain.value = 0.22; // Soft, romantic background volume
+                masterGain.connect(audioCtx.destination);
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playMusicBoxNote(freq) {
+            if (!audioCtx || !masterGain) return;
+            const now = audioCtx.currentTime;
+
+            // Main bell/music-box sine tone
+            const osc = audioCtx.createOscillator();
+            const overtone = audioCtx.createOscillator();
+            const noteGain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            // Soft octave harmonic shimmer
+            overtone.type = 'triangle';
+            overtone.frequency.setValueAtTime(freq * 2, now);
+
+            const overtoneGain = audioCtx.createGain();
+            overtoneGain.gain.setValueAtTime(0.14, now);
+
+            noteGain.gain.setValueAtTime(0.0001, now);
+            noteGain.gain.linearRampToValueAtTime(0.32, now + 0.04);
+            noteGain.gain.exponentialRampToValueAtTime(0.0008, now + 1.85);
+
+            osc.connect(noteGain);
+            overtone.connect(overtoneGain);
+            overtoneGain.connect(noteGain);
+            noteGain.connect(masterGain);
+
+            osc.start(now);
+            overtone.start(now);
+            osc.stop(now + 1.9);
+            overtone.stop(now + 1.9);
+        }
+
+        function updateMusicUI() {
+            if (isMusicPlaying) {
+                musicIcon.textContent = '🎵';
+                musicLabel.textContent = 'Music On';
+                musicToggleBtn.classList.add('music-playing');
+            } else {
+                musicIcon.textContent = '🔇';
+                musicLabel.textContent = 'Music Off';
+                musicToggleBtn.classList.remove('music-playing');
+            }
+        }
+
+        function startRomanticMusic() {
+            try {
+                initAudioContext();
+                if (isMusicPlaying) return;
+                isMusicPlaying = true;
+                updateMusicUI();
+
+                // Play first note immediately, then gentle arpeggio every 520ms
+                playMusicBoxNote(melodyNotes[melodyStep % melodyNotes.length]);
+                melodyStep++;
+
+                musicTimer = setInterval(() => {
+                    if (!isMusicPlaying) return;
+                    playMusicBoxNote(melodyNotes[melodyStep % melodyNotes.length]);
+                    melodyStep++;
+                }, 520);
+            } catch (err) {
+                // Fail silently on restricted devices
+                isMusicPlaying = false;
+                updateMusicUI();
+            }
+        }
+
+        function stopRomanticMusic() {
+            isMusicPlaying = false;
+            if (musicTimer) {
+                clearInterval(musicTimer);
+                musicTimer = null;
+            }
+            updateMusicUI();
+        }
+
+        musicToggleBtn.addEventListener('click', () => {
+            if (isMusicPlaying) {
+                stopRomanticMusic();
+            } else {
+                startRomanticMusic();
+            }
+        });
+    </script>
+</body>
+</html>
